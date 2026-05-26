@@ -1,16 +1,17 @@
 import React, { useState } from 'react'
+import { evaluate } from 'mathjs'
 
 const Calculator = () => {
 
-  const [input,setInput] = useState("");
+  const [input, setInput] = useState("");
 
   const display = (value) => {
-    setInput(input+value);
+    setInput(input + value);
   }
 
   const calculate = () => {
-    let ans = eval(input);
-    setInput(ans);
+    const result = evaluate(input);
+    setInput(result);
   }
 
   const clear = () => {
@@ -29,7 +30,7 @@ const Calculator = () => {
       <span onClick={() => display("4")}>4</span>
       <span onClick={() => display("5")}>5</span>
       <span onClick={() => display("6")}>6</span>
-      <span className="plus">+</span>
+      <span onClick={() => display("+")} className="plus">+</span>
       <span onClick={() => display("1")}>1</span>
       <span onClick={() => display("2")}>2</span>
       <span onClick={() => display("3")}>3</span>
